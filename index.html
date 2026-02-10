@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dharshu ❤️ Sarav</title>
+
+<!-- Confetti -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+}
+
+.card {
+  background: #fff;
+  padding: 28px;
+  border-radius: 22px;
+  width: 90%;
+  max-width: 460px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+  text-align: center;
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+h1 {
+  color: #e91e63;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 18px;
+}
+
+#question {
+  font-size: 17px;
+  margin: 18px 0;
+}
+
+button {
+  margin: 10px;
+  padding: 10px 26px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.yes { background: #4caf50; color: #fff; }
+.no  { background: #f44336; color: #fff; position: relative; }
+.play-again { background: #e91e63; color: #fff; }
+
+.hidden { display: none; }
+
+.score {
+  font-size: 22px;
+  color: #e91e63;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.photo {
+  width: 100%;
+  border-radius: 16px;
+  margin-top: 15px;
+}
+
+.letter {
+  margin-top: 15px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #444;
+  white-space: pre-line;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎶 Tamil Music (Local file) -->
+<audio id="bgMusic" loop>
+  <source src="delulu.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h1>💖 Dharshu (Zuzu) 💖</h1>
+  <div class="subtitle">Happy 4+ Years of Love & Forever</div>
+
+  <p id="question"></p>
+
+  <div id="buttons">
+    <button class="yes" onclick="answer(true)">Yes 😍</button>
+    <button class="no" id="noBtn">No 🙈</button>
+  </div>
+
+  <div id="result" class="hidden">
+    <p class="score" id="scoreText"></p>
+    <img src="us.jpg" class="photo" alt="Us Together">
+    <div class="letter" id="loveLetter"></div>
+    <button class="play-again" onclick="restart()">Play Again ❤️</button>
+  </div>
+</div>
+
+<script>
+const questions = [
+  "Zuzu, do you still smile when you think about how our journey started?",
+  "After these 4 beautiful years, do you feel our bond has grown stronger?",
+  "Do you still feel safe and peaceful when you are with me?",
+  "Even on tough days, do you know I’ll always stand by you?",
+  "Do I still manage to make you laugh with my silly jokes?",
+  "Do you enjoy our small moments as much as the big celebrations?",
+  "In arguments, do you believe we always find our way back to love?",
+  "Are you proud of the life and memories we are building together?",
+  "Zuzu, enna evlo sanda potalum… en kooda vaazha ready ah irukiya? ❤️",
+  "Final question 💍 Will you be my Valentine forever?"
+];
+
+let current = 0;
+let score = 0;
+let musicStarted = false;
+
+const q = document.getElementById("question");
+const res = document.getElementById("result");
+const scoreText = document.getElementById("scoreText");
+const letter = document.getElementById("loveLetter");
+const buttons = document.getElementById("buttons");
+const noBtn = document.getElementById("noBtn");
+const music = document.getElementById("bgMusic");
+
+q.innerText = questions[current];
+
+noBtn.addEventListener("mouseover", () => {
+  noBtn.style.transform =
+    `translate(${Math.random()*120-60}px, ${Math.random()*120-60}px)`;
+});
+
+function startMusic() {
+  if (!musicStarted) {
+    music.play().catch(()=>{});
+    musicStarted = true;
+  }
+}
+
+function confettiBlast() {
+  confetti({ particleCount: 200, spread: 100, origin: { y: 0.6 } });
+}
+
+function typeText(text, el) {
+  let i = 0;
+  el.innerHTML = "";
+  const interval = setInterval(() => {
+    el.innerHTML += text.charAt(i);
+    i++;
+    if (i >= text.length) clearInterval(interval);
+  }, 35);
+}
+
+function answer(isYes) {
+  startMusic();
+  if (isYes) score += 10;
+  current++;
+
+  if (current < questions.length) {
+    q.innerText = questions[current];
+  } else {
+    buttons.classList.add("hidden");
+    res.classList.remove("hidden");
+
+    scoreText.innerText = `Love Score: ${score}/100`;
+    confettiBlast();
+
+    const message =
+`My dear Zuzu ❤️
+
+These 4 years with you have been the best chapters of my life.
+Through every laugh, every fight, every silly moment —
+I would still choose you every single time.
+
+Happy Anniversary & Valentine’s Day 💍
+Forever yours,
+Saravanan`;
+
+    typeText(message, letter);
+  }
+}
+
+function restart() {
+  current = 0;
+  score = 0;
+  music.currentTime = 0;
+  musicStarted = false;
+
+  res.classList.add("hidden");
+  buttons.classList.remove("hidden");
+  q.innerText = questions[current];
+}
+</script>
+
+</body>
+</html>
